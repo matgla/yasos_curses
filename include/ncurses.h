@@ -22,6 +22,15 @@
 
 #include <stdint.h>
 
+/* X/Open curses: <curses.h> defines TRUE and FALSE (libc's <unistd.h> no
+   longer does, POSIX has no such names). */
+#ifndef TRUE
+#define TRUE 1
+#endif
+#ifndef FALSE
+#define FALSE 0
+#endif
+
 #define COLOR_BLACK 0
 #define COLOR_RED 1
 #define COLOR_GREEN 2
