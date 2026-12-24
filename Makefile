@@ -1,5 +1,7 @@
 CC ?= gcc
 CFLAGS = -std=gnu11 -Wall $(ROOTFS_DEBUG_CFLAGS) -fPIC -pedantic -Wextra 
+# build_rootfs.sh's optimisation level (-O2), as every other module takes it.
+CFLAGS += $(ROOTFS_OPT_CFLAGS)
 LDFLAGS_STATIC = $(ROOTFS_DEBUG_CFLAGS)
 LDFLAGS = -shared -fPIC
 
