@@ -5,7 +5,7 @@ CFLAGS += $(ROOTFS_OPT_CFLAGS)
 LDFLAGS_STATIC = $(ROOTFS_DEBUG_CFLAGS)
 LDFLAGS = -shared -fPIC
 
-ifeq ($(CC), armv8m-tcc)
+ifeq ($(CC), armv8m-yasc)
 CFLAGS += -I. -I../../rootfs/usr/include -nostdlib -nostdinc 
 LDFLAGS_STATIC += -Wl,-Ttext=0x0 -Wl,-section-alignment=0x4 -L../../rootfs/lib
 TARGET_SHARED = build/libncurses.so
@@ -36,7 +36,7 @@ prepare:
 build/%.o: %.c prepare
 	$(CC) $(CFLAGS) -c $< -o $@
 
-ifeq ($(CC), armv8m-tcc)
+ifeq ($(CC), armv8m-yasc)
 $(TARGET_SHARED): $(OBJS)
 	$(CC) $(LDFLAGS) -Wl,-oformat=yaff $^ -o $@
 else 
